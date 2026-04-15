@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97E;
+    --crimson: #8B1A2E;
+    --dark: #0A0A0A;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0A0A0A;
+    color: #ffffff;
+  }
+
+  ::selection {
+    background-color: #C9A84C;
+    color: #0A0A0A;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #141414;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #C9A84C;
+    border-radius: 3px;
+  }
+}
+
+@layer components {
+  .btn-gold {
+    @apply bg-gold hover:bg-gold-light text-dark font-semibold px-6 py-3 rounded-full transition-all duration-300 inline-flex items-center gap-2;
+  }
+
+  .btn-outline {
+    @apply border border-gold text-gold hover:bg-gold hover:text-dark font-semibold px-6 py-3 rounded-full transition-all duration-300 inline-flex items-center gap-2;
+  }
+
+  .btn-ghost {
+    @apply border border-white/30 text-white hover:border-white hover:bg-white/10 font-semibold px-6 py-3 rounded-full transition-all duration-300 inline-flex items-center gap-2;
+  }
+
+  .section-label {
+    @apply text-gold text-xs font-semibold uppercase tracking-[0.2em] flex items-center gap-2;
+  }
+
+  .section-title {
+    @apply font-serif text-4xl md:text-5xl lg:text-6xl font-bold leading-tight;
+  }
+
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl;
+  }
+
+  .gold-divider {
+    @apply w-12 h-0.5 bg-gold mx-auto;
+  }
+}

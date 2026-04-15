@@ -1,0 +1,97 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Reservation {
+  id               Int      @id @default(autoincrement())
+  confirmationCode String   @unique
+  firstName        String
+  lastName         String
+  email            String
+  phone            String
+  location         String
+  date             String
+  time             String
+  guests           Int
+  occasion         String?
+  notes            String?
+  status           String   @default("pending")
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model MenuItem {
+  id          Int     @id @default(autoincrement())
+  name        String
+  description String
+  price       Float?
+  category    String
+  tag         String?
+  imageUrl    String?
+  isNew       Boolean @default(false)
+  isSignature Boolean @default(false)
+  available   Boolean @default(true)
+}
+
+model Location {
+  id          Int     @id @default(autoincrement())
+  city        String
+  address     String
+  phone       String
+  hours       String
+  imageUrl    String?
+  status      String  @default("open")
+  badge       String?
+  lat         Float?
+  lng         Float?
+}
+
+model CateringInquiry {
+  id          Int      @id @default(autoincrement())
+  name        String
+  email       String
+  phone       String
+  city        String
+  eventType   String
+  eventDate   String
+  guestCount  Int
+  message     String?
+  createdAt   DateTime @default(now())
+}
+
+model Order {
+  id                  Int         @id @default(autoincrement())
+  orderNumber         String      @unique
+  customerName        String
+  email               String
+  phone               String
+  location            String
+  fulfillmentType     String
+  pickupTime          String
+  specialInstructions String?
+  status              String      @default("submitted")
+  subtotalCents       Int
+  taxCents            Int
+  totalCents          Int
+  createdAt           DateTime    @default(now())
+  updatedAt           DateTime    @updatedAt
+  items               OrderItem[]
+}
+
+model OrderItem {
+  id             Int    @id @default(autoincrement())
+  orderId        Int
+  menuItemId     Int?
+  name           String
+  category       String
+  unitPriceCents Int
+  quantity       Int
+  lineTotalCents Int
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+}
